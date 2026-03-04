@@ -1,0 +1,80 @@
+# API Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dee-api
+  namespace: dee
+  labels:
+    app: dee-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: dee-api
+  template:
+    metadata:
+      labels:
+        app: dee-api
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/yourorg/data-entropy-engine-api:latest
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: dee-secrets
+                  key: database-url
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: dee-secrets
+                  key: jwt-secret
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: dee-secrets
+                  key: openai-api-key
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "250m"
+            limits:
+              memory: "1Gi"
+              cpu: "500m"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 5
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchLabels:
+                    app: dee-api
+                topologyKey: kubernetes.io/hostname
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dee-api
+  namespace: dee
+spec:
+  selector:
+    app: dee-api
+  ports:
+    - port: 80
+      targetPort: 8000
+  type: ClusterIP

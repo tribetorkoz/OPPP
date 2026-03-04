@@ -1,0 +1,58 @@
+# Worker Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dee-worker
+  namespace: dee
+  labels:
+    app: dee-worker
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: dee-worker
+  template:
+    metadata:
+      labels:
+        app: dee-worker
+    spec:
+      containers:
+        - name: worker
+          image: ghcr.io/yourorg/data-entropy-engine-worker:latest
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: dee-secrets
+                  key: database-url
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: dee-secrets
+                  key: openai-api-key
+          resources:
+            requests:
+              memory: "1Gi"
+              cpu: "500m"
+            limits:
+              memory: "2Gi"
+              cpu: "1000m"
+          livenessProbe:
+            exec:
+              command:
+                - celery
+                - -A
+                - dee.tasks.celery_app
+                - inspect
+                - ping
+            initialDelaySeconds: 60
+            periodSeconds: 30
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchLabels:
+                    app: dee-worker
+                topologyKey: kubernetes.io/hostname
