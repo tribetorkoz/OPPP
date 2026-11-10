@@ -1,8 +1,26 @@
-# Data Entropy Engine (DEE)
+<div align="center">
 
-<p align="center">
-  <img src="https://via.placeholder.com/200x60?text=DEE" alt="DEE Logo" />
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">
+  <img src="./assets/banner-dark.svg" alt="project banner" width="100%">
+</picture>
+
+<br>
+
+<img src="https://img.shields.io/badge/Python-161B22?style=flat-square&labelColor=0D1117&logo=python&logoColor=06B6D4" alt="Python">
+<img src="https://img.shields.io/badge/FastAPI-161B22?style=flat-square&labelColor=0D1117&logo=fastapi&logoColor=06B6D4" alt="FastAPI">
+<img src="https://img.shields.io/badge/Next.js-161B22?style=flat-square&labelColor=0D1117&logo=nextdotjs&logoColor=06B6D4" alt="Next.js">
+<img src="https://img.shields.io/badge/Docker-161B22?style=flat-square&labelColor=0D1117&logo=docker&logoColor=06B6D4" alt="Docker">
+<img src="https://img.shields.io/badge/CI-161B22?style=flat-square&labelColor=0D1117&logo=githubactions&logoColor=06B6D4" alt="CI">
+
+<br><br>
+
+<a href="#quick-start">Quick Start</a> · <a href="#architecture">Architecture</a>
+
+</div>
+
+# Data Entropy Engine (DEE)
 
 > *"From Chaos to Intelligence — Continuously"*
 
@@ -18,7 +36,7 @@
 - **Contradiction Detection** - AI-powered conflict detection across documents
 - **MCP Server** - One-click integration with Claude/Cursor
 - **Real-time Sync** - Continuous data source synchronization
-- **Enterprise Ready** - RBAC, SSO, SOC2 compliant architecture
+- **Enterprise-Oriented** - authentication, admin routes, and audit middleware built in
 
 ## 🏗️ Architecture
 
